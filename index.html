@@ -122,16 +122,58 @@ nav a[href="#products"]{background:#ece6fb}
 .tab:hover{background:#f6f2ff}
 .tab[aria-selected="true"]{background:#3b2a7a;border-color:#3b2a7a;color:#fff}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
-.pbrand{display:block;background:#fff;border:1px solid #cfc3f1;border-radius:10px;padding:22px 14px;text-align:center;text-decoration:none;font-weight:700;font-size:1.1rem;color:var(--ink);transition:transform .15s,box-shadow .15s}
-.pbrand img{display:block;width:120px;max-width:100%;height:48px;object-fit:contain;margin:0 auto 10px}
-.pbrand span{display:block}
-.pbrand small{display:block;margin-top:4px;font-weight:600;font-size:.8rem;color:var(--wa)}
-.pbrand:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(59,42,122,.18)}
-.pbrand{position:relative;overflow:hidden;min-height:116px;display:flex;flex-direction:column;justify-content:center}
-.pbrand img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);max-width:none;margin:0;object-fit:contain;opacity:.3;z-index:0;transition:opacity .15s}
-.pbrand:hover img{opacity:.5}
-.pbrand span,.pbrand small{position:relative;z-index:1}
-.pbrand span{text-shadow:0 0 8px #fff,0 0 3px #fff}
+.pbrand{
+  background:#fff;
+  border:1px solid #cfc3f1;
+  border-radius:12px;
+  min-height:160px;
+  padding:16px 12px 14px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  text-align:center;
+  text-decoration:none;
+  font-weight:700;
+  font-size:1.05rem;
+  color:var(--ink);
+  overflow:hidden;
+  transition:transform .15s,box-shadow .15s;
+}
+.pbrand img{
+  position:static;
+  display:block;
+  width:100%;
+  max-width:150px;
+  height:82px;
+  object-fit:contain;
+  margin:0 auto;
+  opacity:1;
+  z-index:auto;
+  transition:transform .15s;
+}
+.pbrand span{
+  display:block;
+  position:static;
+  z-index:auto;
+  line-height:1.25;
+  text-shadow:none;
+}
+.pbrand small{
+  display:block;
+  position:static;
+  z-index:auto;
+  margin-top:0;
+  font-weight:600;
+  font-size:.8rem;
+  color:var(--wa);
+}
+.pbrand:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 18px rgba(59,42,122,.18);
+}
+.pbrand:hover img{transform:scale(1.04)}
 .pgrid:empty{display:none}
 .pnote{margin-top:18px;color:var(--muted);font-size:.93rem}
 @media(prefers-reduced-motion:reduce){.pbrand{transition:none}.pbrand:hover{transform:none}}
@@ -304,15 +346,48 @@ var P = {
   "Accessories": ["Logitech","TP-Link","Zebronics","APC","D-Link"],
   "Repair": ["HP","Dell","Lenovo","Acer","Asus","Apple","MSI","Samsung"]
 };
-var LG = {"HP":"hp","Dell":"dell","Lenovo":"lenovo","Asus":"asus","Acer":"acer","Apple":"apple","MSI":"msi","Samsung":"samsung",
-  "Hikvision":"hikvision","Panasonic":"panasonic","WD":"westerndigital","Kingston":"kingstontechnology","Seagate":"seagate",
-  "Corsair":"corsair","Logitech":"logitech","TP-Link":"tplink","D-Link":"dlink"};
+var LG = {
+  "HP":"hp", "Dell":"dell", "Lenovo":"lenovo", "Asus":"asus",
+  "Acer":"acer", "Apple":"apple", "MSI":"msi", "Samsung":"samsung",
+  "CP Plus":"cpplus", "Hikvision":"hikvision", "Dahua":"dahua",
+  "Godrej":"godrej", "Panasonic":"panasonic",
+  "WD":"westerndigital", "Crucial":"crucial", "Kingston":"kingstontechnology",
+  "Seagate":"seagate", "Corsair":"corsair", "G.Skill":"gskill", "Adata":"adata",
+  "Logitech":"logitech", "TP-Link":"tplink", "Zebronics":"zebronics",
+  "APC":"apc", "D-Link":"dlink"
+};
+
+/* Brand domains are used as a second fallback if a Simple Icons logo is unavailable. */
+var BRAND_DOMAINS = {
+  "HP":"hp.com", "Dell":"dell.com", "Lenovo":"lenovo.com", "Asus":"asus.com",
+  "Acer":"acer.com", "Apple":"apple.com", "MSI":"msi.com", "Samsung":"samsung.com",
+  "CP Plus":"cpplusworld.com", "Hikvision":"hikvision.com", "Dahua":"dahuasecurity.com",
+  "Godrej":"godrej.com", "Panasonic":"panasonic.com",
+  "WD":"westerndigital.com", "Crucial":"crucial.com", "Kingston":"kingston.com",
+  "Seagate":"seagate.com", "Corsair":"corsair.com", "G.Skill":"gskill.com",
+  "Adata":"adata.com", "Logitech":"logitech.com", "TP-Link":"tp-link.com",
+  "Zebronics":"zebronics.com", "APC":"apc.com", "D-Link":"dlink.com"
+};
+
 function logo(img, name){
   var key = name.toLowerCase().replace(/[^a-z0-9]/g, "");
-  var srcs = ["logos/" + key + ".png"];
+  var srcs = [];
   if (LG[name]) { srcs.push("https://cdn.simpleicons.org/" + LG[name]); }
+  if (BRAND_DOMAINS[name]) {
+    srcs.push("https://www.google.com/s2/favicons?domain=" +
+              encodeURIComponent(BRAND_DOMAINS[name]) + "&sz=128");
+  }
+  srcs.push("logos/" + key + ".png");
+
   var i = 0;
-  img.onerror = function(){ i++; if (i < srcs.length) { img.src = srcs[i]; } else { img.remove(); } };
+  img.onerror = function(){
+    i++;
+    if (i < srcs.length) {
+      img.src = srcs[i];
+    } else {
+      img.remove();
+    }
+  };
   img.src = srcs[0];
 }
 var tabs = document.getElementById("tabs"), grid = document.getElementById("pgrid");

@@ -112,6 +112,29 @@ h2{font-size:clamp(1.5rem,3.5vw,2rem);letter-spacing:-.01em;margin-bottom:8px}
 .contact textarea{min-height:100px;resize:vertical}
 .contact button{cursor:pointer;font:inherit;font-weight:700;border:0}
 
+nav a[href="#products"]{background:#ece6fb}
+#products{display:none;background:#ece6fb;border-top:4px solid #8a6fd6}
+#products.open{display:block}
+#products h2{position:relative;padding-bottom:14px}
+#products h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:4px;background:var(--amber);border-radius:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.tab{font:inherit;font-weight:700;padding:10px 20px;border-radius:99px;border:2px solid #8a6fd6;background:#fff;color:#3b2a7a;cursor:pointer}
+.tab:hover{background:#f6f2ff}
+.tab[aria-selected="true"]{background:#3b2a7a;border-color:#3b2a7a;color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.pbrand{display:block;background:#fff;border:1px solid #cfc3f1;border-radius:10px;padding:22px 14px;text-align:center;text-decoration:none;font-weight:700;font-size:1.1rem;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.pbrand img{display:block;width:120px;max-width:100%;height:48px;object-fit:contain;margin:0 auto 10px}
+.pbrand span{display:block}
+.pbrand small{display:block;margin-top:4px;font-weight:600;font-size:.8rem;color:var(--wa)}
+.pbrand:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(59,42,122,.18)}
+.pbrand{position:relative;overflow:hidden;min-height:116px;display:flex;flex-direction:column;justify-content:center}
+.pbrand img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);max-width:none;margin:0;object-fit:contain;opacity:.3;z-index:0;transition:opacity .15s}
+.pbrand:hover img{opacity:.5}
+.pbrand span,.pbrand small{position:relative;z-index:1}
+.pbrand span{text-shadow:0 0 8px #fff,0 0 3px #fff}
+.pgrid:empty{display:none}
+.pnote{margin-top:18px;color:var(--muted);font-size:.93rem}
+@media(prefers-reduced-motion:reduce){.pbrand{transition:none}.pbrand:hover{transform:none}}
 footer{padding:22px 0;text-align:center;color:var(--muted);font-size:.9rem}
 
 .float-wa{position:fixed;right:16px;bottom:16px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:20}
@@ -131,6 +154,7 @@ footer{padding:22px 0;text-align:center;color:var(--muted);font-size:.9rem}
     <a class="brand" href="#top"><b>JN <span>NexGen</span> Solutions</b></a>
     <nav aria-label="Main">
       <a href="#services">Services</a>
+      <a href="#products">Products</a>
       <a href="#amc">AMC</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -145,6 +169,7 @@ footer{padding:22px 0;text-align:center;color:var(--muted);font-size:.9rem}
       <p>We sell desktops, laptops and computer parts, install CCTV cameras, and repair all brands. We also offer Annual Maintenance Contracts (AMC) for homes and offices.</p>
       <div class="cta">
         <a class="btn primary" href="tel:+919904999533">Call +91 99049 99533</a>
+        <a class="btn ghost" href="#products">View Products</a>
         <a class="btn ghost" href="#contact">Ask for a quote</a>
       </div>
      </div>
@@ -202,10 +227,17 @@ footer{padding:22px 0;text-align:center;color:var(--muted);font-size:.9rem}
         <div class="svc"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><h3>Desktop Repair</h3><p>Power, display, hard disk, virus and OS problems fixed, at our shop or on site.</p></div>
         <div class="svc hl"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>AMC Contracts</h3><p>Yearly service plans that keep your office computers running and fixed fast when they fail.</p></div>
       </div>
-      <h3 style="margin-top:32px">We repair all brands</h3>
-      <div class="brands">
-        <span>HP</span><span>Dell</span><span>Lenovo</span><span>Acer</span><span>Asus</span><span>Apple</span><span>MSI</span><span>Samsung</span><span>And more</span>
-      </div>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="wrap">
+      <h2>Our Products</h2>
+      <p class="sub">Tap a product to see the brands we sell, or tap Repair to see the brands we repair. Then tap a brand to message us on WhatsApp.</p>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Product categories"></div>
+      <div class="pgrid" id="pgrid" role="tabpanel" aria-live="polite"></div>
+      <p class="pnote">Brands and models depend on stock. Call +91 99049 99533 for today's price.</p>
+      <button class="tab" type="button" id="pclose" style="margin-top:18px">Close products</button>
     </div>
   </section>
 
@@ -261,6 +293,70 @@ footer{padding:22px 0;text-align:center;color:var(--muted);font-size:.9rem}
 
 <script>
 document.getElementById("y").textContent = new Date().getFullYear();
+
+var PC = ["HP","Dell","Lenovo","Asus","Acer","Apple"];
+var P = {
+  "Laptops": PC,
+  "Desktops": PC,
+  "CCTV": ["CP Plus","Hikvision","Dahua","Godrej","Panasonic"],
+  "SSD": ["Samsung","WD","Crucial","Kingston","Seagate"],
+  "RAM": ["Corsair","Kingston","Crucial","G.Skill","Adata"],
+  "Accessories": ["Logitech","TP-Link","Zebronics","APC","D-Link"],
+  "Repair": ["HP","Dell","Lenovo","Acer","Asus","Apple","MSI","Samsung"]
+};
+var LG = {"HP":"hp","Dell":"dell","Lenovo":"lenovo","Asus":"asus","Acer":"acer","Apple":"apple","MSI":"msi","Samsung":"samsung",
+  "Hikvision":"hikvision","Panasonic":"panasonic","WD":"westerndigital","Kingston":"kingstontechnology","Seagate":"seagate",
+  "Corsair":"corsair","Logitech":"logitech","TP-Link":"tplink","D-Link":"dlink"};
+function logo(img, name){
+  var key = name.toLowerCase().replace(/[^a-z0-9]/g, "");
+  var srcs = ["logos/" + key + ".png"];
+  if (LG[name]) { srcs.push("https://cdn.simpleicons.org/" + LG[name]); }
+  var i = 0;
+  img.onerror = function(){ i++; if (i < srcs.length) { img.src = srcs[i]; } else { img.remove(); } };
+  img.src = srcs[0];
+}
+var tabs = document.getElementById("tabs"), grid = document.getElementById("pgrid");
+var cur = null;
+function show(c){
+  cur = (cur === c) ? null : c;
+  Array.prototype.forEach.call(tabs.children, function(b){
+    b.setAttribute("aria-selected", b.textContent === cur ? "true" : "false");
+  });
+  grid.innerHTML = "";
+  if(!cur){ return; }
+  P[c].forEach(function(b){
+    var a = document.createElement("a");
+    a.className = "pbrand"; a.target = "_blank"; a.rel = "noopener";
+    a.href = "https://wa.me/919904999533?text=" + encodeURIComponent(c === "Repair" ? "Hello JN NexGen Solutions, I want to repair my " + b + " laptop/desktop" : "Hello JN NexGen Solutions, I want to know the price of " + b + " " + c);
+    var img = document.createElement("img");
+    img.alt = ""; img.loading = "lazy";
+    a.appendChild(img);
+    logo(img, b);
+    var t = document.createElement("span"); t.textContent = b; a.appendChild(t);
+    var s = document.createElement("small"); s.textContent = "Ask on WhatsApp"; a.appendChild(s);
+    grid.appendChild(a);
+  });
+}
+Object.keys(P).forEach(function(c){
+  var b = document.createElement("button");
+  b.className = "tab"; b.type = "button"; b.setAttribute("role","tab"); b.textContent = c;
+  b.onclick = function(){ show(c); };
+  tabs.appendChild(b);
+});
+
+var prod = document.getElementById("products");
+Array.prototype.forEach.call(document.querySelectorAll('a[href="#products"]'), function(a){
+  a.addEventListener("click", function(e){
+    e.preventDefault();
+    prod.classList.add("open");
+    prod.scrollIntoView();
+  });
+});
+document.getElementById("pclose").onclick = function(){
+  prod.classList.remove("open");
+  window.scrollTo(0, 0);
+};
+if (location.hash === "#products") { prod.classList.add("open"); }
 document.getElementById("f").addEventListener("submit", function(e){
   e.preventDefault();
   var t = "Hello JN NexGen Solutions,\nName: " + document.getElementById("n").value +

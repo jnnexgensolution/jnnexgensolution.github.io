@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jnnexgesolutions.github.io/sitemap.xml
